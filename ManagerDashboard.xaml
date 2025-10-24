@@ -1,0 +1,221 @@
+﻿<Window x:Class="Contract_Monthly_Claim_System.ManagerDashboard"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Contract_Monthly_Claim_System"
+        mc:Ignorable="d"
+        Title="ManagerDashboard" Height="700" Width="1200"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Background="#F5F5F5">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#2C5F9E" Padding="15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                
+                <StackPanel Grid.Column="0" Orientation="Horizontal">
+                    <TextBlock Text="Claim Verification Dashboard - " 
+                              Foreground="White" 
+                              FontSize="20" 
+                              FontWeight="Bold"
+                              VerticalAlignment="Center"/>
+                    <TextBlock x:Name="txtUserRole" 
+                              Text="{Binding}" 
+                              Foreground="White" 
+                              FontSize="20" 
+                              FontWeight="Bold"
+                              VerticalAlignment="Center"/>
+                </StackPanel>
+                
+                <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                    <TextBlock Text="Welcome, " 
+                              Foreground="White" 
+                              FontSize="14"
+                              VerticalAlignment="Center"/>
+                    <TextBlock x:Name="txtUserName" 
+                              Text="{Binding}" 
+                              Foreground="White" 
+                              FontSize="14" 
+                              FontWeight="SemiBold"
+                              VerticalAlignment="Center"/>
+                    <Button x:Name="btnViewAllClaims" 
+                           Content="View All Claims" 
+                           Margin="15,0,0,0" 
+                           Padding="12,5"
+                           Background="#1E4A7A"
+                           Click="BtnViewAllClaims_Click"/>
+                    <Button x:Name="btnLogout" 
+                           Content="Logout" 
+                           Margin="15,0,0,0" 
+                           Padding="12,5"
+                           Background="#1E4A7A"
+                           Click="BtnLogout_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Main Content -->
+        <Grid Grid.Row="1" Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Statistics and Filters -->
+            <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,20">
+                <Border Background="White" Padding="15" Margin="0,0,10,0" CornerRadius="5" Width="180">
+                    <StackPanel>
+                        <TextBlock Text="Total Pending" FontSize="12" Foreground="#666"/>
+                        <TextBlock x:Name="txtPendingClaims" Text="0" FontSize="20" FontWeight="Bold" Foreground="#FFC107"/>
+                    </StackPanel>
+                </Border>
+                <Border Background="White" Padding="15" Margin="0,0,10,0" CornerRadius="5" Width="180">
+                    <StackPanel>
+                        <TextBlock Text="Approved Today" FontSize="12" Foreground="#666"/>
+                        <TextBlock x:Name="txtApprovedToday" Text="0" FontSize="20" FontWeight="Bold" Foreground="#28A745"/>
+                    </StackPanel>
+                </Border>
+                <Border Background="White" Padding="15" Margin="0,0,10,0" CornerRadius="5" Width="180">
+                    <StackPanel>
+                        <TextBlock Text="Rejected Today" FontSize="12" Foreground="#666"/>
+                        <TextBlock x:Name="txtRejectedToday" Text="0" FontSize="20" FontWeight="Bold" Foreground="#DC3545"/>
+                    </StackPanel>
+                </Border>
+                <Border Background="White" Padding="15" CornerRadius="5" Width="180">
+                    <StackPanel>
+                        <TextBlock Text="Total Claims" FontSize="12" Foreground="#666"/>
+                        <TextBlock x:Name="txtTotalClaims" Text="0" FontSize="20" FontWeight="Bold" Foreground="#2C5F9E"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- Pending Claims List -->
+            <Border Grid.Row="1" Background="White" Padding="15" CornerRadius="5">
+                <StackPanel>
+                    <TextBlock Text="Pending Claims - Ready for Verification" 
+                              FontSize="18" 
+                              FontWeight="SemiBold" 
+                              Margin="0,0,0,15"/>
+                    
+                    <!-- No Claims Message -->
+                    <Border x:Name="noClaimsMessage" 
+                           Background="#F8F9FA" 
+                           Padding="30" 
+                           CornerRadius="5" 
+                           Visibility="Collapsed">
+                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <TextBlock Text="🎉" FontSize="24" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+                            <TextBlock Text="No Pending Claims" 
+                                      FontSize="16" 
+                                      FontWeight="SemiBold" 
+                                      HorizontalAlignment="Center"/>
+                            <TextBlock Text="All claims have been processed. Great work!" 
+                                      FontSize="12" 
+                                      Foreground="#666" 
+                                      HorizontalAlignment="Center"
+                                      TextWrapping="Wrap"
+                                      TextAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Claims List using ListView -->
+                    <ListView x:Name="pendingClaimsListView"
+                             Background="Transparent"
+                             BorderThickness="0"
+                             ScrollViewer.VerticalScrollBarVisibility="Auto"
+                             MaxHeight="500">
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="White" 
+                                        BorderBrush="#E0E0E0" 
+                                        BorderThickness="1" 
+                                        CornerRadius="5" 
+                                        Margin="0,0,0,10"
+                                        Padding="15">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        
+                                        <!-- Claim Details -->
+                                        <StackPanel Grid.Column="0">
+                                            <TextBlock Text="{Binding Title}" 
+                                                      FontWeight="SemiBold" 
+                                                      FontSize="14"
+                                                      Margin="0,0,0,5"/>
+                                            
+                                            <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                                <TextBlock Text="Lecturer:" FontWeight="SemiBold" Width="80"/>
+                                                <TextBlock Text="{Binding UserId}" Margin="10,0,0,0"/>
+                                            </StackPanel>
+                                            
+                                            <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                                <TextBlock Text="Hours:" FontWeight="SemiBold" Width="80"/>
+                                                <TextBlock Text="{Binding HoursWorked}" Margin="10,0,0,0"/>
+                                                <TextBlock Text="Rate:" FontWeight="SemiBold" Width="60" Margin="20,0,0,0"/>
+                                                <TextBlock Text="{Binding HourlyRate, StringFormat=C}" Margin="10,0,0,0"/>
+                                                <TextBlock Text="Total:" FontWeight="SemiBold" Width="60" Margin="20,0,0,0"/>
+                                                <TextBlock Text="{Binding Amount, StringFormat=C}" 
+                                                          FontWeight="Bold" 
+                                                          Foreground="#2C5F9E"
+                                                          Margin="10,0,0,0"/>
+                                            </StackPanel>
+                                            
+                                            <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                                <TextBlock Text="Description:" FontWeight="SemiBold" Width="80"/>
+                                                <TextBlock Text="{Binding Description}" 
+                                                          TextWrapping="Wrap" 
+                                                          MaxWidth="400"
+                                                          Margin="10,0,0,0"/>
+                                            </StackPanel>
+                                            
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="Submitted:" FontWeight="SemiBold" Width="80"/>
+                                                <TextBlock Text="{Binding CreatedAt, StringFormat=MM/dd/yyyy HH:mm}" 
+                                                          Margin="10,0,0,0"/>
+                                            </StackPanel>
+                                        </StackPanel>
+                                        
+                                        <!-- Action Buttons -->
+                                        <StackPanel Grid.Column="1" 
+                                                   Orientation="Vertical" 
+                                                   HorizontalAlignment="Right"
+                                                   VerticalAlignment="Center"
+                                                   Width="120">
+                                            <Button Content="APPROVE" 
+                                                   Background="#28A745"
+                                                   Foreground="White"
+                                                   FontWeight="Bold"
+                                                   Padding="15,8"
+                                                   Margin="0,0,0,5"
+                                                   Click="ApproveClaim_Click"
+                                                   Tag="{Binding Id}"/>
+                                            <Button Content="REJECT" 
+                                                   Background="#DC3545"
+                                                   Foreground="White"
+                                                   FontWeight="Bold"
+                                                   Padding="15,8"
+                                                   Click="RejectClaim_Click"
+                                                   Tag="{Binding Id}"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
+
